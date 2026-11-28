@@ -1,0 +1,284 @@
+/* Скидання стандартних відступів */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Загальні стилі сторінки */
+body {
+  padding: 0 20px;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #2b2b2b;
+  background-color: #fff8f0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+h1 {
+  font-size: 2.5rem;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+}
+h3 {
+  font-size: 1.2rem;
+}
+img {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 12px;
+  background-color: #f1e4d8;
+}
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.button {
+  display: inline-block;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 25px;
+  font-size: 1rem;
+  color: #ffffff;
+  background-color: #d62828;
+  cursor: pointer;
+}
+
+.button:hover {
+  background-color: #a81e1e;
+}
+
+/* Шапка */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  padding: 16px 24px;
+  border-radius: 12px;
+  background-color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #d62828;
+}
+.img-logo{
+  display: block;
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 12px;
+  transition: 0.5s;
+}
+.menu-list {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+}
+
+.menu-list a:hover,
+.menu-list .active {
+  color: #d62828;
+}
+
+/* Основний вміст */
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  margin-top: 40px;
+  margin-bottom: 40px;
+}
+
+/* Головний екран */
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 40px;
+  border-radius: 12px;
+  color: #ffffff;
+  background-color: #2b2b2b;
+}
+
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  flex: 1;
+}
+
+.hero-img {
+  flex: 1;
+  height: 300px;
+}
+
+/* Популярні страви */
+.cards {
+  display: flex;
+  gap: 20px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  padding: 16px;
+  border-radius: 12px;
+  background-color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.price {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #d62828;
+}
+
+/* Переваги */
+.advantages {
+  display: flex;
+  gap: 20px;
+}
+
+.advantage {
+  flex: 1;
+  padding: 24px;
+  border-left: 4px solid #d62828;
+  background-color: #ffffff;
+}
+
+/* Про нас */
+.about {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.about-text {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+}
+
+.about-img {
+  flex: 1;
+  height: 300px;
+}
+
+/* Форма зворотного зв'язку */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 600px;
+  padding: 24px;
+  border-radius: 12px;
+  background-color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.form input,
+.form textarea {
+  padding: 10px;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.form .button {
+  align-self: flex-start;
+  margin-top: 10px;
+}
+
+/* Підвал */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  padding: 20px 24px;
+  border-radius: 12px;
+  color: #ffffff;
+  background-color: #2b2b2b;
+}
+
+/* Анімації: плавні переходи (transition) */
+.button,
+.menu-list a {
+  transition: 0.5s;
+}
+
+.card {
+  transition: 0.5s;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+}
+
+/* Анімація пульсації (@keyframes) */
+.hero .button  {
+  animation: pulse 2s infinite;
+}
+.img-logo:hover{
+    animation: pulse 2s;
+}
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Адаптивність: екрани вужчі за 768 пікселів (телефон) */
+/* @media (max-width: 768px) {
+  h1 {
+    font-size: 1.8rem;
+  }
+
+  .hero,
+  .about {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero {
+    padding: 24px;
+  }
+
+  .hero-img,
+  .about-img {
+    flex: none;
+    height: 200px;
+  }
+
+  .cards,
+  .advantages {
+    flex-direction: column;
+  }
+
+  .footer {
+    flex-direction: column;
+    gap: 5px;
+  }
+} */
